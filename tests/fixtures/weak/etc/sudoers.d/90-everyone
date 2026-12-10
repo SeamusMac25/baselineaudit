@@ -1,0 +1,3 @@
+# added 'temporarily' during a migration
+ALL ALL=(ALL) ALL
+Defaults:guest !authenticate

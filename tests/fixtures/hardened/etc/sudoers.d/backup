@@ -1,0 +1,2 @@
+# backup operator: one command, password still required
+backupop ALL=(root) /usr/local/sbin/backup.sh

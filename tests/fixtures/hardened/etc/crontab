@@ -1,0 +1,2 @@
+# m h dom mon dow user command
+17 * * * * root cd / && run-parts --report /etc/cron.hourly

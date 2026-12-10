@@ -1,0 +1,20 @@
+Package: base-files
+Status: install ok installed
+Version: 1.0
+
+Package: openssh-server
+Status: install ok installed
+Version: 1.0
+
+Package: sudo
+Status: install ok installed
+Version: 1.0
+
+Package: telnetd
+Status: install ok installed
+Version: 1.0
+
+Package: openbsd-inetd
+Status: install ok installed
+Version: 1.0
+

@@ -1,0 +1,7 @@
+Include /etc/ssh/sshd_config.d/*.conf
+PermitRootLogin yes
+PasswordAuthentication yes
+PermitEmptyPasswords yes
+X11Forwarding yes
+ClientAliveInterval 0
+UsePAM yes

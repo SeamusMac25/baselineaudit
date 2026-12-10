@@ -1,0 +1,13 @@
+path,type,mode,uid,gid,target
+/etc/shadow,file,0640,0,42,
+/etc/gshadow,file,0640,0,42,
+/etc/ssh/ssh_host_ed25519_key,file,0600,0,0,
+/etc/sudoers,file,0440,0,0,
+/etc/sudoers.d/README,file,0440,0,0,
+/etc/sudoers.d/backup,file,0440,0,0,
+/usr/sbin/sshd,file,0755,0,0,
+/usr/bin/passwd,file,4755,0,0,
+/usr/bin/sudo,file,4755,0,0,
+/tmp,dir,1777,0,0,
+/etc/systemd/system/sysinit.target.wants/nftables.service,link,0777,0,0,/lib/systemd/system/nftables.service
+/etc/localtime,link,0777,0,0,/usr/share/zoneinfo/Etc/UTC

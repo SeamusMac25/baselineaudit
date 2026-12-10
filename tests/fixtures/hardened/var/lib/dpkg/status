@@ -1,0 +1,24 @@
+Package: base-files
+Status: install ok installed
+Version: 1.0
+
+Package: openssh-server
+Status: install ok installed
+Version: 1.0
+
+Package: sudo
+Status: install ok installed
+Version: 1.0
+
+Package: unattended-upgrades
+Status: install ok installed
+Version: 1.0
+
+Package: libpam-pwquality
+Status: install ok installed
+Version: 1.0
+
+Package: nftables
+Status: install ok installed
+Version: 1.0
+
