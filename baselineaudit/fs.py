@@ -35,6 +35,7 @@ class Meta:
     kind: str          # "file", "dir", "link", "other"
     size: int
     mtime: float
+    dev: int = 0       # device id (DirFS only), used to stay on one filesystem
 
     @property
     def perms(self) -> str:
@@ -115,8 +116,15 @@ class BaseFS:
         d, pat = posixpath.split(norm(pattern))
         return [posixpath.join(d, n) for n in self.listdir(d) if fnmatch.fnmatch(n, pat)]
 
-    def walk(self, top: str = "/", prune: tuple[str, ...] = ()) -> Iterator[tuple[str, Meta]]:
-        """Yield (path, meta) for everything under top, without following symlinks."""
+    def walk(self, top: str = "/", prune: tuple[str, ...] = (),
+             one_filesystem: bool = False) -> Iterator[tuple[str, Meta]]:
+        """Yield (path, meta) for everything under top, without following symlinks.
+
+        one_filesystem=True stays on the device of `top` (like `find -xdev`),
+        which keeps a live audit out of network mounts and pseudo-filesystems.
+        """
+        top_meta = self._lmeta(norm(top))
+        dev = top_meta.dev if top_meta else 0
         stack = [norm(top)]
         while stack:
             d = stack.pop()
@@ -130,6 +138,8 @@ class BaseFS:
                     continue
                 m = self._lmeta(p)
                 if m is None:
+                    continue
+                if one_filesystem and m.dev != dev:
                     continue
                 yield p, m
                 if m.kind == "dir":
@@ -164,7 +174,8 @@ class DirFS(BaseFS):
             s = os.lstat(self._host(path))
         except (FileNotFoundError, NotADirectoryError, PermissionError):
             return None
-        return Meta(st.S_IMODE(s.st_mode), s.st_uid, s.st_gid, _kind(s.st_mode), s.st_size, s.st_mtime)
+        return Meta(st.S_IMODE(s.st_mode), s.st_uid, s.st_gid, _kind(s.st_mode), s.st_size, s.st_mtime,
+                    s.st_dev)
 
     def _readlink(self, path):
         return os.readlink(self._host(path))
