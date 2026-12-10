@@ -1,0 +1,11 @@
+library/alpine:3.21
+index digest: sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+layers: layer1.tar.gz
+library/debian:trixie-slim
+index digest: sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+layers: layer1.tar.gz
+library/ubuntu:24.04
+index digest: sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+layers: layer1.tar.gz
+openssh-server_10.0p1-7+deb13u4_amd64.deb
+sudo_1.9.16p2-3+deb13u5_amd64.deb

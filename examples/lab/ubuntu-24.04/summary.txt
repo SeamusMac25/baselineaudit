@@ -1,0 +1,6 @@
+BaselineAudit 0.1.0 aggregate results (ubuntu-24.04)
+checks: 28  pass: 13  fail: 4  n/a: 11
+failed by severity: critical 0, high 0, medium 4, low 0
+weighted score: 82.6% (76/92 severity points)
+by category (pass/fail/n/a): ssh 0/0/7; files 4/0/0; accounts 3/2/0; sudo 0/0/3; services 1/0/1; updates 1/1/0; firewall 0/1/0; world-writable 3/0/0; kernel 1/0/0
+audit time (load + checks): 0.73s
