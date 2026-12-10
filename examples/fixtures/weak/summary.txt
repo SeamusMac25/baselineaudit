@@ -1,0 +1,6 @@
+BaselineAudit 0.1.0 aggregate results (weak fixture)
+checks: 28  pass: 0  fail: 27  n/a: 1
+failed by severity: critical 3, high 8, medium 14, low 2
+weighted score: 0.0% (0/146 severity points)
+by category (pass/fail/n/a): ssh 0/7/0; files 0/4/0; accounts 0/5/0; sudo 0/3/0; services 0/1/1; updates 0/2/0; firewall 0/1/0; world-writable 0/3/0; kernel 0/1/0
+audit time (load + checks): 0.00s
