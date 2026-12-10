@@ -162,7 +162,14 @@ def sudoers_files(fs: BaseFS, path: str = "/etc/sudoers", depth: int = 0) -> lis
     if depth > 8 or not fs.is_file(path):
         return []
     files = [path]
-    for line in (_read(fs, path) or "").splitlines():
+    try:
+        text = _read(fs, path) or ""
+    except PermissionError:
+        if depth == 0:
+            # Still list sudoers.d so its permissions can be checked without reading it.
+            return files + [p for p in fs.glob("/etc/sudoers.d/*") if fs.is_file(p)]
+        return files
+    for line in text.splitlines():
         m = re.match(r"^\s*[#@](include|includedir)\s+(\S+)", line)
         if not m:
             continue
