@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated run output and downloaded lab images (rebuild with lab/run_lab.sh)
+output/
+lab/images/
+lab/work/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baselineaudit"
+version = "0.1.0"
+description = "Read-only Linux hardening checker: ~30 checks with evidence, remediation and severity; audits a live host, a directory tree or container image layers."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+baselineaudit = "baselineaudit.cli:main"
+
+[tool.setuptools]
+packages = ["baselineaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
