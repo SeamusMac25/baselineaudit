@@ -126,12 +126,16 @@ def read_csv(path: Path) -> dict[str, dict]:
 def compare(before: dict[str, dict], after: dict[str, dict], names=("before", "after")) -> str:
     """Side-by-side status of two audits (e.g. clean image vs weakened image)."""
     lines = [f"| ID | Severity | Check | {names[0]} | {names[1]} |", "|---|---|---|---|---|"]
-    changed = 0
+    changed = evidence_only = 0
     for cid in sorted(set(before) | set(after), key=lambda x: (x.split("-")[0], x)):
         b, a = before.get(cid, {}), after.get(cid, {})
         sb, sa = b.get("status", "-"), a.get("status", "-")
         mark = "" if sb == sa else " ←"
+        if sb == sa and b.get("evidence") != a.get("evidence"):
+            mark = " (evidence changed)"
+            evidence_only += 1
         changed += sb != sa
         row = a or b
         lines.append(f"| {cid} | {row['severity']} | {_md(row['title'])} | {sb} | {sa}{mark} |")
-    return "\n".join(lines) + f"\n\n{changed} check(s) changed status.\n"
+    return "\n".join(lines) + (f"\n\n{changed} check(s) changed status; {evidence_only} more kept their "
+                                f"status but the evidence changed.\n")

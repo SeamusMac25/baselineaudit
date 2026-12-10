@@ -21,9 +21,9 @@ from .references import cite
 
 
 def cmd_audit(a) -> int:
+    t0 = time.perf_counter()
     fs = open_fs(a.root, a.image)
     label = a.name or fs.label
-    t0 = time.perf_counter()
     findings = checks.run_checks(fs, skip=tuple(a.skip or ()))
     elapsed = time.perf_counter() - t0
     if a.counts_only:
@@ -35,7 +35,7 @@ def cmd_audit(a) -> int:
     (out / "report.md").write_text(md, encoding="utf-8")
     report.write_csv(findings, out / "evidence.csv")
     print(report.counts_text(findings, label), end="")
-    print(f"audit time: {elapsed:.2f}s\nwrote {out / 'report.md'} and {out / 'evidence.csv'}")
+    print(f"audit time (load + checks): {elapsed:.2f}s\nwrote {out / 'report.md'} and {out / 'evidence.csv'}")
     if a.fail_on:
         worst = {f.check.severity for f in findings if f.result.status == checks.FAIL}
         rank = report.SEV_ORDER.index(a.fail_on)

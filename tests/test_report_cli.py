@@ -57,7 +57,7 @@ def test_cli_audit_image_and_compare(tmp_path, fixture_tars, capsys):
         assert (tmp_path / name / "report.md").exists() and (tmp_path / name / "evidence.csv").exists()
     cli.main(["compare", str(tmp_path / "hardened/evidence.csv"), str(tmp_path / "weak/evidence.csv")])
     out = capsys.readouterr().out
-    assert "27 check(s) changed status." in out
+    assert "27 check(s) changed status;" in out
 
 
 def test_cli_fail_on_exit_code(tmp_path, fixture_tars):
