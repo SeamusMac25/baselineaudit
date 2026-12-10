@@ -62,6 +62,7 @@ def build_tar(name: str, dest: Path) -> Path:
 def build_dir(name: str, dest: Path) -> Path:
     """Copy a fixture to a real directory and apply the manifest's modes (owners can't be set)."""
     root = dest / name
+    dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(build_tar(name, dest)) as tf:
         for m in tf.getmembers():
             target = root / m.name
